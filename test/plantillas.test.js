@@ -43,23 +43,23 @@ const datosMock = {
 
 describe('portada', () => {
   test('incluye nombre del producto', () => {
-    const html = portada(datosMock.productos[0], datosMock.empresa);
+    const html = portada(datosMock.productos[0], datosMock.empresa, datosMock.contacto);
     assert.ok(html.includes('iPhone 15'));
   });
 
   test('incluye enlace #productos', () => {
-    const html = portada(datosMock.productos[0], datosMock.empresa);
+    const html = portada(datosMock.productos[0], datosMock.empresa, datosMock.contacto);
     assert.ok(html.includes('href="#productos"'));
   });
 
   test('incluye botón Contactar con WhatsApp', () => {
-    const html = portada(datosMock.productos[0], datosMock.empresa);
+    const html = portada(datosMock.productos[0], datosMock.empresa, datosMock.contacto);
     assert.ok(html.includes('wa.me'));
   });
 
   test('escapa HTML en nombre', () => {
     const producto = { ...datosMock.productos[0], nombre: '<script>alert(1)</script>' };
-    const html = portada(producto, datosMock.empresa);
+    const html = portada(producto, datosMock.empresa, datosMock.contacto);
     assert.ok(html.includes('&lt;script&gt;'));
     assert.ok(!html.includes('<script>'));
   });

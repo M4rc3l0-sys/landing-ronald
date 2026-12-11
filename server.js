@@ -64,7 +64,14 @@ export function crearServidor(raiz = 'public') {
 
     const pathname = new URL(url, 'http://localhost').pathname;
     let filePath = pathname === '/' ? '/index.html' : pathname;
-    filePath = decodeURIComponent(filePath);
+    try {
+      filePath = decodeURIComponent(filePath);
+    } catch (_) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      if (method !== 'HEAD') res.end('URL mal formada');
+      else res.end();
+      return;
+    }
 
     const safePath = safeJoin(root, filePath.slice(1));
     if (!safePath) {
@@ -96,9 +103,13 @@ export function crearServidor(raiz = 'public') {
 
 const servidor = crearServidor();
 
-if (import.meta.url === `file://${fileURLToPath(import.meta.url)}`) {
+const esModuloPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (esModuloPrincipal) {
   const PORT = process.env.PORT || 3000;
   servidor.listen(PORT, () => {
     console.log(`Servidor escuchando en http://localhost:${PORT}`);
   });
 }
+
+export { servidor };

@@ -14,6 +14,10 @@
   --color-negro: #1D1D1F;
   --color-error: #D32F2F;
   --color-exito: #2E7D32;
+  --color-whatsapp: #0D7A2E;
+  --color-whatsapp-hover: #0A6B2A;
+  --color-whatsapp-activo: #085A22;
+  --color-whatsapp-foco: #1DB954;
 
   --fuente-sistema: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --fuente-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
@@ -258,13 +262,15 @@ button {
   bottom: 0;
   background: var(--color-fondo);
   transform: translateX(100%);
-  transition: transform var(--transicion-normal);
+  transition: transform var(--transicion-normal), visibility var(--transicion-normal);
+  visibility: hidden;
   overflow-y: auto;
   padding-bottom: var(--espacio-8);
 }
 
 .menu[aria-hidden="false"] {
   transform: translateX(0);
+  visibility: visible;
 }
 
 @media (min-width: 768px) {
@@ -289,7 +295,7 @@ button {
 
   .menu-lista a {
     padding: var(--espacio-2) var(--espacio-3);
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 }
 
@@ -407,6 +413,13 @@ button {
 
 .categorias {
   background: var(--color-fondo-alt);
+  padding: var(--espacio-7) 0;
+}
+
+@media (min-width: 768px) {
+  .categorias {
+    padding: var(--espacio-8) 0;
+  }
 }
 
 .categorias-rejilla {
@@ -475,6 +488,13 @@ button {
 
 .productos {
   background: var(--color-fondo);
+  padding: var(--espacio-7) 0;
+}
+
+@media (min-width: 768px) {
+  .productos {
+    padding: var(--espacio-8) 0;
+  }
 }
 
 .productos-rejilla {
@@ -556,7 +576,7 @@ button {
 }
 
 .producto-frase {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--color-texto-secundario);
   line-height: 1.5;
   margin-bottom: var(--espacio-4);
@@ -631,6 +651,14 @@ button {
 .servicios,
 .ventajas {
   background: var(--color-fondo-alt);
+  padding: var(--espacio-7) 0;
+}
+
+@media (min-width: 768px) {
+  .servicios,
+  .ventajas {
+    padding: var(--espacio-8) 0;
+  }
 }
 
 .bloques-rejilla {
@@ -669,7 +697,7 @@ button {
 }
 
 .bloque-texto {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--color-texto-secundario);
   line-height: 1.6;
 }
@@ -688,6 +716,13 @@ button {
 
 .contacto {
   background: var(--color-fondo);
+  padding: var(--espacio-7) 0;
+}
+
+@media (min-width: 768px) {
+  .contacto {
+    padding: var(--espacio-8) 0;
+  }
 }
 
 .contacto-contenido {
@@ -708,26 +743,28 @@ button {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--color-blanco);
-  background: #25D366;
+  background: #0D7A2E;
+  background: var(--color-whatsapp);
   border-radius: var(--radio-boton);
   margin-bottom: var(--espacio-6);
   transition: background-color var(--transicion-rapida), transform var(--transicion-rapida);
+  white-space: nowrap;
 }
 
 .contacto-boton-whatsapp:hover {
-  background: #1DB954;
+  background: var(--color-whatsapp-hover);
   color: var(--color-blanco);
   transform: translateY(-1px);
 }
 
 .contacto-boton-whatsapp:active {
-  background: #1AA34A;
+  background: var(--color-whatsapp-activo);
   transform: translateY(0);
 }
 
 .contacto-boton-whatsapp:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.5);
+  box-shadow: 0 0 0 3px var(--color-whatsapp-foco);
 }
 
 .contacto-boton-whatsapp svg {
@@ -783,7 +820,7 @@ button {
   flex-direction: column;
   gap: var(--espacio-3);
   align-items: center;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--color-texto-secundario);
   line-height: 1.6;
 }
@@ -834,7 +871,7 @@ button {
 }
 
 .pie-copyright {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--color-texto-secundario);
 }
 
@@ -947,7 +984,7 @@ button {
   background: #FEF2F2;
   border: 1px solid var(--color-error);
   border-radius: var(--radio-tarjeta);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 @media (prefers-color-scheme: dark) {

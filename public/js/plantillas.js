@@ -1,11 +1,11 @@
 import { escaparHtml, formatearPrecio, enlaceWhatsApp, mensajeProducto, generarId, enlaceTelefono } from './formato.js';
 import { obtenerIcono } from './iconos.js';
 
-export function portada(producto, empresa) {
+export function portada(producto, empresa, contacto) {
   const nombre = escaparHtml(producto?.nombre || '');
   const frase = escaparHtml(producto?.frase || '');
   const precio = formatearPrecio(producto?.precio);
-  const botonWhatsApp = enlaceWhatsApp('34600000000', mensajeProducto(producto));
+  const botonWhatsApp = enlaceWhatsApp(contacto?.whatsapp, mensajeProducto(producto));
 
   let botones = `
     <a href="#productos" class="boton boton-principal">Ver productos</a>
@@ -107,7 +107,7 @@ export function tarjetasProductos(productos, categorias, contacto) {
     <div class="contenedor">
       <h2 id="productos-titulo" class="seccion-titulo">Productos destacados</h2>
       <p class="seccion-subtitulo">Selección de lo mejor en cada categoría</p>
-      <div class="productos-rejilla" role="list">${secciones}</div>
+      ${secciones}
     </div>
   `;
 }
@@ -161,7 +161,7 @@ export function bloquesVentajas(ventajas) {
 export function seccionContacto(contacto) {
   const whatsapp = enlaceWhatsApp(contacto?.whatsapp, 'Hola, quiero más información.');
   const telefono = enlaceTelefono(contacto?.telefono);
-  const email = contacto?.email ? `mailto:${contacto.email}` : null;
+  const email = contacto?.email ? `mailto:${escaparHtml(contacto.email)}` : null;
   const direccion = escaparHtml(contacto?.direccion || '');
   const horario = contacto?.horario || [];
 
@@ -212,7 +212,7 @@ export function seccionContacto(contacto) {
     <div class="contenedor contacto-contenido">
       <h2 id="contacto-titulo" class="seccion-titulo">Contacto</h2>
       <p class="seccion-subtitulo">Estamos para ayudarte. Escríbenos o ven a vernos.</p>
-      <div>${enlaces.join('')}</div>
+      <div class="contacto-enlaces">${enlaces.join('')}</div>
       ${infoItems.length > 0 ? `<div class="contacto-info">${infoItems.join('')}</div>` : ''}
     </div>
   `;

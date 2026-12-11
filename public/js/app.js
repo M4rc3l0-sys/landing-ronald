@@ -4,7 +4,7 @@ import { portada, tarjetasCategorias, tarjetasProductos, bloquesServicios, bloqu
 function rellenarSecciones() {
   const productoDestacado = productos.find(p => p.destacado) || productos[0];
 
-  document.getElementById('portada').innerHTML = portada(productoDestacado, empresa);
+  document.getElementById('portada').innerHTML = portada(productoDestacado, empresa, contacto);
   document.getElementById('categorias').innerHTML = tarjetasCategorias(categorias);
   document.getElementById('productos').innerHTML = tarjetasProductos(productos, categorias, contacto);
   document.getElementById('servicios').innerHTML = bloquesServicios(servicios);
